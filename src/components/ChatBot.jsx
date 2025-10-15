@@ -39,6 +39,12 @@ export default function ChatBot() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
+
+
+
+
+  
+
   
   const handleSend = () => {
     if (!inputText.trim()) return;
