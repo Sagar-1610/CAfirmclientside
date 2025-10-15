@@ -8,7 +8,7 @@ export default function ChatBot() {
   const [inputText, setInputText] = useState('');
   const messagesEndRef = useRef(null);
 
-  // Load chat history or show welcome message
+ 
   useEffect(() => {
     const savedMessages = localStorage.getItem('chatHistory');
     if (savedMessages) {
@@ -31,7 +31,7 @@ export default function ChatBot() {
     }
   }, []);
 
-  // Save messages to localStorage and scroll
+ 
   useEffect(() => {
     if (messages.length > 0) {
       localStorage.setItem('chatHistory', JSON.stringify(messages));
@@ -39,7 +39,7 @@ export default function ChatBot() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  // Handle sending message
+  
   const handleSend = () => {
     if (!inputText.trim()) return;
 
@@ -64,7 +64,7 @@ export default function ChatBot() {
     setMessages((prev) => [...prev, botMessage]);
   };
 
-  // Generate simple response based on keywords
+  
   const generateResponse = (query) => {
     if (query.includes('gst')) {
       const gstServices = servicesData.filter((s) =>
@@ -103,11 +103,11 @@ export default function ChatBot() {
       return `You can reach us at:\n\nEmail: contact@kumarassociates.com\nPhone: +91 98765 43210\nAddress: 123 Business District, Mumbai, Maharashtra 400001`;
     }
 
-    // Default response
+  
     return `I can help you with:\n\n• "Show me GST services"\n• "Audit services"\n• "List all services"\n• "Contact details"\n\nWhat would you like to know?`;
   };
 
-  // Clear chat history
+ 
   const clearChat = () => {
     localStorage.removeItem('chatHistory');
     setMessages([
@@ -133,7 +133,7 @@ export default function ChatBot() {
 
       {isOpen && (
         <div className="fixed bottom-6 right-6 w-96 h-[500px] bg-white rounded-2xl shadow-2xl flex flex-col z-50 animate-slide-up">
-          {/* Header */}
+         
           <div className="bg-gradient-to-r from-teal-500 to-emerald-400 text-white px-6 py-4 rounded-t-2xl flex justify-between items-center">
             <div className="flex items-center space-x-2">
               <MessageCircle size={20} />
@@ -156,7 +156,7 @@ export default function ChatBot() {
             </div>
           </div>
 
-          {/* Chat Body */}
+          
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
             {messages.map((message) => (
               <div
@@ -183,7 +183,7 @@ export default function ChatBot() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input Box */}
+       
           <div className="p-4 border-t border-gray-200">
             <div className="flex space-x-2">
               <input

@@ -27,7 +27,7 @@ export default function Services() {
   const fetchServicesData = async () => {
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:5000/app/fetchService');
+      const response = await fetch('https://cafirmserver.onrender.com/app/fetchService');
       const data = await response.json();
       console.log('checklogdata',data);
       if(data.success){

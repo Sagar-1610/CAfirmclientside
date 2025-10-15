@@ -11,7 +11,7 @@ export default function Advisors() {
   const fetchAdvisorsData = async () => {
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:5000/app/fetchadvisors');
+      const response = await fetch('https://cafirmserver.onrender.com/app/fetchadvisors');
       const data = await response.json();
       console.log('checklogdata',data);
       if(data.success){

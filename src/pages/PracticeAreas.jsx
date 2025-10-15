@@ -27,7 +27,7 @@ export default function PracticeAreas() {
   const fetchPracticeAreasData = async () => {
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:5000/app/fetchpracticearea');
+      const response = await fetch('https://cafirmserver.onrender.com/app/fetchpracticearea');
       const data = await response.json();
       console.log('checklogdata',data);
       if(data.success){
